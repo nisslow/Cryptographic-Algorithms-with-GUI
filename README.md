@@ -6,7 +6,7 @@ Desktop app written in Java 19 and JavaFX 19 for a university course. Each scree
 
 ## Algorithms included
 
-Each algorithm has its own JavaFX controller and `.fxml` layout inside `src/main/java/com/example/cryptograhpykursovaya/`:
+Each algorithm has a JavaFX controller in `src/main/java/com/example/cryptograhpykursovaya/` and a matching `.fxml` layout in `src/main/resources/com/example/cryptograhpykursovaya/`:
 
 | Controller | Topic |
 | --- | --- |
