@@ -1,55 +1,49 @@
-# Cryptographic-Algorithms-with-GUI
+# Cryptographic Algorithms with GUI
 
-This project is a Java application that allows users to experiment with various cryptographic algorithms through a graphical user interface (GUI).
-Project Structure
-The project is organized in the com.example.cryptographykursovaya package and contains the following classes:
+Desktop app written in Java 19 and JavaFX 19 for a university course. Each screen lets you enter inputs, run one classic cryptography or number theory algorithm, and view or save the output.
 
-- DiffieHellmanController
-- ElGamalController
-- EvklidController
-- FastModPowController
-- FeistelNetworkController
-- HashController
-- HelloApplication
-- HelloController
-- LoggerUtil
-- RSAController
-- ShamirController
-- SieveOfEratosthenesController
+> Note: This is a coursework demo built to study the math behind these algorithms. Do not use it for real security, and note that `pom.xml` depends on `log4j 1.2.17` (end-of-life).
 
-## Description
-This application provides a user-friendly interface for testing and understanding different cryptographic algorithms. Users can interact with the GUI to see how various cryptographic methods work in practice.
-Technologies Used
+## Algorithms included
+
+Each algorithm has its own JavaFX controller and `.fxml` layout inside `src/main/java/com/example/cryptograhpykursovaya/`:
+
+| Controller | Topic |
+| --- | --- |
+| `DiffieHellmanController` | Diffie-Hellman key exchange |
+| `ElGamalController` | ElGamal encryption and decryption |
+| `RSAController` | RSA encryption and decryption |
+| `ShamirController` | Shamir's secret sharing |
+| `FeistelNetworkController` | Feistel network demo (file input/output) |
+| `HashController` | Simple modular hash demo (text or file input) |
+| `EvklidController` | Euclidean and extended Euclidean algorithms |
+| `FastModPowController` | Fast modular exponentiation |
+| `SieveOfEratosphenesController` | Sieve of Eratosthenes |
+
+Other classes: `HelloApplication` (JavaFX entry point), `HelloController` (main menu navigation), and `LoggerUtil` (logging wrapper).
+
+## Stack
 
 - Java 19
-- JavaFX 19 (for the graphical user interface)
-- Java Util
+- JavaFX 19 (`javafx-controls`, `javafx-fxml`)
+- Maven (`javafx-maven-plugin`, `maven-shade-plugin`)
+- ControlsFX, FormsFX, ValidatorFX, JUnit 5, Log4j 1.2.17
 
-## Installation and Setup
+## How to run
 
-- Ensure you have Java 19 installed on your system.
-- The project uses Maven for dependency management. JavaFX 19 will be automatically downloaded and included in the project.
-- When setting up the project in your IDE, add the following VM options: --module-path "path\openjfx-19_windows-x64_bin-sdk\javafx-sdk-19\lib" --add-modules javafx.controls,javafx.fxml
-- Replace path with the actual path to your JavaFX SDK on your system.
+Requires **JDK 19** and **Maven**.
 
-## Running the Application
-To run the application:
+```bash
+mvn clean javafx:run
+```
 
-- Open the project in your preferred Java IDE.
-- Ensure all dependencies are properly loaded.
-- Run the HelloApplication class, which serves as the entry point for the JavaFX application.
+If you launch `com.example.cryptograhpykursovaya.HelloApplication` directly from an IDE instead of Maven, pass JavaFX VM options pointing to your local JavaFX 19 SDK:
 
-## Features
-The application demonstrates the following cryptographic algorithms and concepts:
+```text
+--module-path "<path-to>/javafx-sdk-19/lib" --add-modules javafx.controls,javafx.fxml
+```
 
-- Diffie-Hellman key exchange
-- ElGamal encryption
-- Euclidean algorithm + General Euclidean algorithm
-- Fast modular exponentiation
-- Feistel network
-- Hash functions
-- RSA encryption
-- Shamir's secret sharing
-- Sieve of Eratosthenes
+## Notes
 
-Each algorithm has its own controller class, allowing users to input data and see the results of the cryptographic operations.
+- The package name keeps the original typo `com.example.cryptograhpykursovaya` to match `pom.xml` and the FXML files.
+- UI labels, alerts, and some console logs are in Russian.
